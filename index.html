@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinyl Street Wrapped | Group 7</title>
+<style>
+:root{color-scheme:dark;--ink:#171611;--paper:#f8edda;--orange:#ff794d;--line:#ffffff35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.5 system-ui,sans-serif}
+button,a{color:inherit}button{font:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(100% - 2rem,78rem);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.brand,.kicker,.tag,.count{font:700 .76rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
+.tag{color:#f9ba97}
+.progress{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.45rem;margin:0 0 .8rem}
+.progress button{border:0;background:transparent;padding:.4rem 0}
+.progress button::before{content:"";display:block;height:.24rem;background:var(--line)}
+.progress button[aria-current="step"]::before{background:var(--orange)}
+.panel{--bg:#efe1c6;--fg:#211713;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(29rem,70svh,52rem);padding:clamp(1.4rem,5vw,5rem);background:var(--bg);color:var(--fg);display:grid;align-content:center;border-radius:.3rem;margin-bottom:.8rem}
+.panel>*{position:relative;z-index:1}
+.cover{--bg:#f1dbb5;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:1rem}
+.cover .record{z-index:0;width:min(48vw,43rem);aspect-ratio:1;position:absolute;right:-5%;top:50%;translate:0 -50%;rotate:-15deg;border-radius:50%;background:repeating-radial-gradient(circle,#201d18 0 3px,#3a342a 4px,#201d18 6px);box-shadow:1.2rem 1.8rem 3rem #23150a55;display:grid;place-items:center}
+.record::before{content:"";width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#201d18 0 3%,#f4c244 3.5% 14%,#171611 14.5% 15.5%,#e65d35 16% 46%,#a73223 47% 49%,#e65d35 50%);box-shadow:0 0 0 .2rem #12110f}
+h1,h2{font-family:Impact,"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.025em;margin:.4em 0 .25em;max-width:13ch}
+h1{font-size:clamp(3.6rem,9.2vw,8rem)}h2{font-size:clamp(2.7rem,6.6vw,6.2rem)}
+p{max-width:58ch}a{text-underline-offset:.23em}
+.orange{--bg:#f7794e}.blue{--bg:#cadaee}.dark{--bg:#2d2620;--fg:#f8edda}.yellow{--bg:#f1be53}.rose{--bg:#efc9be}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,2vw,1.5rem);margin:1.3rem 0 0}
+.cell{border-top:2px solid;padding-top:.65rem}
+.cell strong{display:block;font-size:clamp(1.5rem,4vw,3.1rem);line-height:1.1}
+.cell p{margin:.35rem 0}
+.action{border:1px solid currentColor;background:transparent;border-radius:100px;padding:.54rem .95rem}
+.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.controls{display:flex;gap:.5rem}
+.count{font-variant-numeric:tabular-nums}
+.kicker{margin:0}
+@media(max-width:640px){.cover{grid-template-columns:1fr;align-content:start;min-height:37rem}.cover .record{width:75%;right:-11%;top:auto;bottom:-16%;translate:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{min-height:31rem}.cover.panel{min-height:37rem}header{align-items:start}.tag{text-align:right}}
+@media(prefers-reduced-motion:no-preference){.panel.active{animation:enter .26s ease-out}@keyframes enter{from{opacity:.68;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media print{body{background:#fff}.shell{width:100%}header,footer,.progress,[data-start]{display:none!important}.panel[hidden],.panel{display:grid!important;min-height:86vh;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.panel:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand">Vinyl Street Co. / Group 7</div><div class="tag">Fall 2026 · Presentation draft</div></header>
+<nav class="progress" aria-label="Presentation tracks" hidden></nav>
+<main id="tracks" aria-label="Campaign presentation">
+<section class="panel cover" id="opening" aria-labelledby="title-opening">
+<div class="record" aria-hidden="true"></div>
+<div><p class="kicker">Fairfield, Connecticut</p><h1 id="title-opening">Vinyl Street<br>Wrapped</h1>
+<p>How Group 7 planned to get Fairfield’s college students digging through the record bins.</p>
+<button class="action primary" type="button" data-start hidden>Start presentation →</button></div>
+</section>
+<section class="panel orange" id="client" aria-labelledby="title-client">
+<p class="kicker">The client</p><h2 id="title-client">A record store worth finding.</h2>
+<p>Vinyl Street Co. is an independent Fairfield record shop with new and used vinyl, CDs, and posters. Rock anchors the bins, with pop, hip-hop, and country in the mix.</p>
+<div class="grid">
+<div class="cell"><strong>18–30</strong><p>Target age range</p></div>
+<div class="cell"><strong>15 mi</strong><p>Planned local targeting radius</p></div>
+<div class="cell"><strong>Fairfield</strong><p>Area college students and vinyl fans</p></div>
+</div>
+</section>
+<section class="panel blue" id="creative" aria-labelledby="title-creative">
+<p class="kicker">The creative plan</p><h2 id="title-creative">From feed to record bin.</h2>
+<div class="grid">
+<div class="cell"><strong>Discover</strong><p>A local Instagram creator introduces the shop through a collaboration or cover story.</p></div>
+<div class="cell"><strong>Visit</strong><p>A short, geo-targeted Meta video highlights the store location and vinyl’s comeback.</p></div>
+<div class="cell"><strong>Review</strong><p>An in-store QR code gives customers a direct path to the review page at checkout.</p></div>
+</div>
+</section>
+<section class="panel yellow" id="budget" aria-labelledby="title-budget">
+<p class="kicker">Planned budget</p><h2 id="title-budget">$100 on the table.</h2>
+<div class="grid">
+<div class="cell"><strong>$50</strong><p>Creator partnership</p></div>
+<div class="cell"><strong>$40</strong><p>Local Meta ad</p></div>
+<div class="cell"><strong>$10</strong><p>QR setup</p></div>
+</div>
+<p>The plan called for creator outreach and QR setup first, followed by the creator post in late October, local ads in late October and November, and a review push in November.</p>
+</section>
+<section class="panel dark" id="targets" aria-labelledby="title-targets">
+<p class="kicker">Campaign targets</p><h2 id="title-targets">What we aimed for.</h2>
+<div class="grid">
+<div class="cell"><strong>1,500</strong><p>Total views</p></div>
+<div class="cell"><strong>300</strong><p>Accounts reached</p></div>
+<div class="cell"><strong>100</strong><p>Store visits</p></div>
+<div class="cell"><strong>50</strong><p>QR scans</p></div>
+<div class="cell"><strong>40</strong><p>New reviews</p></div>
+<div class="cell"><strong>25–50%</strong><p>Sales lift</p></div>
+</div>
+</section>
+<section class="panel rose" id="results" aria-labelledby="title-results">
+<p class="kicker">Campaign results</p><h2 id="title-results">The final numbers.</h2>
+<p>Verified campaign results are pending.</p>
+<div class="grid">
+<div class="cell"><strong>Reach</strong><p>Instagram and Meta views, unique reach, and ad spend.</p></div>
+<div class="cell"><strong>Visits</strong><p>Store visits, QR scans, and review counts during the campaign.</p></div>
+<div class="cell"><strong>Sales</strong><p>Sales versus baseline, actual spend, and return on investment.</p></div>
+</div>
+</section>
+<section class="panel orange" id="closing" aria-labelledby="title-closing">
+<p class="kicker">Discussion</p><h2 id="title-closing">What would we put on repeat?</h2>
+<p>Which channel gave us the clearest evidence that people discovered or visited the shop? What would we measure differently in the next run?</p>
+<p><strong>Group 7 · Digital Marketing</strong></p>
+</section>
+</main>
+<footer hidden><span class="count" role="status"></span><div class="controls">
+<button class="action" type="button" data-prev>← Back</button>
+<button class="action" type="button" data-next>Next →</button>
+</div></footer>
+</div>
+<script>
+const tracks = [...document.querySelectorAll('.panel')];
+const progress = document.querySelector('.progress');
+const footer = document.querySelector('footer');
+const counter = document.querySelector('.count');
+const start = document.querySelector('[data-start]');
+const previous = document.querySelector('[data-prev]');
+const next = document.querySelector('[data-next]');
+let current = 0;
+
+const steps = tracks.map((track, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', track.querySelector('.kicker').textContent);
+  button.addEventListener('click', () => go(index));
+  progress.append(button);
+  return button;
+});
+
+function render(focusHeading) {
+  tracks.forEach((track, index) => {
+    track.hidden = index !== current;
+    track.classList.toggle('active', index === current);
+    steps[index].setAttribute('aria-current', index === current ? 'step' : 'false');
+  });
+  counter.textContent = 'Track ' + (current + 1) + ' / ' + tracks.length;
+  previous.disabled = current === 0;
+  next.textContent = current === tracks.length - 1 ? 'Replay ↻' : 'Next →';
+  if (focusHeading) {
+    const heading = tracks[current].querySelector('h1, h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function go(index) {
+  if (index < 0 || index >= tracks.length || index === current) return;
+  current = index;
+  history.pushState(null, '', '#' + tracks[current].id);
+  render(true);
+}
+
+function readHash(focusHeading) {
+  const index = tracks.findIndex(track => '#' + track.id === location.hash);
+  current = Math.max(0, index);
+  render(focusHeading);
+}
+
+previous.addEventListener('click', () => go(current - 1));
+next.addEventListener('click', () => go((current + 1) % tracks.length));
+start.addEventListener('click', () => go(1));
+window.addEventListener('hashchange', () => readHash(true));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'ArrowRight') go(current + 1);
+  if (event.key === 'ArrowLeft') go(current - 1);
+});
+progress.hidden = footer.hidden = start.hidden = false;
+readHash(false);
+</script>
+</body>
+</html>
