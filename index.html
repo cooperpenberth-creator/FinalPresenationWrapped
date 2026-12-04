@@ -35,6 +35,7 @@ p{max-width:58ch}a{text-underline-offset:.23em}
 .action{border:1px solid currentColor;background:transparent;border-radius:100px;padding:.54rem .95rem}
 .primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .controls{display:flex;gap:.5rem}
+.sound{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.sound a,.sound span{font-size:.82rem}footer{flex-wrap:wrap}
 .count{font-variant-numeric:tabular-nums}
 .kicker{margin:0}
 @media(max-width:640px){.cover{grid-template-columns:1fr;align-content:start;min-height:37rem}.cover .record{width:75%;right:-11%;top:auto;bottom:-16%;translate:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{min-height:31rem}.cover.panel{min-height:37rem}header{align-items:start}.tag{text-align:right}}
@@ -105,7 +106,12 @@ p{max-width:58ch}a{text-underline-offset:.23em}
 <p><strong>Group 7 · Digital Marketing</strong></p>
 </section>
 </main>
-<footer hidden><span class="count" role="status"></span><div class="controls">
+<footer hidden><span class="count" role="status"></span>
+<div class="sound">
+<button class="action" type="button" data-sound>Mute records</button>
+<a data-credit target="_blank" rel="noopener" hidden></a>
+<span data-audio-status role="status"></span>
+</div><div class="controls">
 <button class="action" type="button" data-prev>← Back</button>
 <button class="action" type="button" data-next>Next →</button>
 </div></footer>
@@ -119,6 +125,69 @@ const start = document.querySelector('[data-start]');
 const previous = document.querySelector('[data-prev]');
 const next = document.querySelector('[data-next]');
 let current = 0;
+
+const recordCues = {
+  opening: {
+    title: 'Original Dixieland Jass Band · Livery Stable Blues (1917)',
+    source: 'https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_alternate_edit.ogg',
+    audio: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_alternate_edit.ogg',
+    mp3: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_alternate_edit.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_alternate_edit.ogg.mp3'
+  },
+  results: {
+    title: 'Bessie Smith · Downhearted Blues (1923)',
+    source: 'https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg',
+    audio: 'https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg',
+    mp3: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3'
+  }
+};
+const soundButton = document.querySelector('[data-sound]');
+const credit = document.querySelector('[data-credit]');
+const audioStatus = document.querySelector('[data-audio-status]');
+const player = new Audio();
+player.volume = 0.32;
+let soundEnabled = true;
+let stopAt;
+
+function stopRecord() {
+  clearTimeout(stopAt);
+  player.pause();
+}
+
+function playRecord(trackId) {
+  stopRecord();
+  const cue = recordCues[trackId];
+  credit.hidden = !cue;
+  audioStatus.textContent = '';
+  if (!cue) return;
+  credit.href = cue.source;
+  credit.textContent = cue.title;
+  if (!soundEnabled) return;
+  player.src = player.canPlayType('audio/ogg; codecs=vorbis') ? cue.audio : cue.mp3;
+  const source = player.src;
+  player.play().catch(error => {
+    if (error.name !== 'AbortError' && player.src === source && soundEnabled) {
+      audioStatus.textContent = 'Audio unavailable. Select the recording title to open its source.';
+    }
+  });
+}
+
+player.addEventListener('playing', () => {
+  clearTimeout(stopAt);
+  stopAt = setTimeout(stopRecord, 7000);
+});
+player.addEventListener('timeupdate', () => {
+  if (player.currentTime >= 7) stopRecord();
+});
+soundButton.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundButton.textContent = soundEnabled ? 'Mute records' : 'Enable records';
+  if (soundEnabled) playRecord(tracks[current].id);
+  else {
+    stopRecord();
+    audioStatus.textContent = '';
+  }
+});
+
 
 const steps = tracks.map((track, index) => {
   const button = document.createElement('button');
@@ -148,15 +217,20 @@ function render(focusHeading) {
 
 function go(index) {
   if (index < 0 || index >= tracks.length || index === current) return;
+  const leavingCover = current === 0 && index === 1;
   current = index;
   history.pushState(null, '', '#' + tracks[current].id);
   render(true);
+  playRecord(leavingCover ? 'opening' : tracks[current].id);
 }
 
 function readHash(focusHeading) {
   const index = tracks.findIndex(track => '#' + track.id === location.hash);
   current = Math.max(0, index);
   render(focusHeading);
+  stopRecord();
+  credit.hidden = true;
+  audioStatus.textContent = '';
 }
 
 previous.addEventListener('click', () => go(current - 1));
